@@ -151,6 +151,9 @@ here.
 
 ### Fixed
 
+- **The documentation search button has a consistent accessible name.**
+  Its keyboard shortcut stays visible on desktop without becoming part
+  of the button label. (#887)
 - **A news card whose feed has nothing in it yet says so**, rather than
   "Couldn't load the feed right now". (#883)
 - **A page no longer carries the signed-in person's own menu in its source.**

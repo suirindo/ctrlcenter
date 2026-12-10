@@ -56,6 +56,7 @@ export default defineConfig({
       head: [{ tag: "meta", attrs: { property: "og:image", content: `https://boostctrl.github.io${BASE}/dashboard.png` } }],
       components: { Banner: "./src/components/Banner.astro", Search: "./src/components/Search.astro" },
       pagefind: false,
+      disable404Route: true,
       // Long lines wrap rather than scroll sideways, on a phone above all.
       expressiveCode: { defaultProps: { wrap: true } },
       sidebar: [

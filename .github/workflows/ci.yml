@@ -77,6 +77,8 @@ jobs:
         working-directory: site
       - run: npm run build
         working-directory: site
+      - run: npx playwright-core install --with-deps chromium
+      - run: node site/scripts/smoke.mjs
 
   # CLAUDE.md's commit rules (#809): a changelog line with each change to the
   # app, and one closing keyword per issue. The commit-msg hook checks them

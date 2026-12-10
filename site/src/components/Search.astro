@@ -8,11 +8,11 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
 <docs-search data-base={base}>
-  <button class="open" type="button" aria-haspopup="dialog" aria-label="Search" aria-keyshortcuts="Control+K">
+  <button class="open" type="button" aria-haspopup="dialog" aria-label="Search" aria-keyshortcuts="Control+K Meta+K">
     <Icon name="magnifier" />
     <span class="label" aria-hidden="true">Search</span>
-    <kbd class="keys" aria-hidden="true">Ctrl K</kbd>
   </button>
+  <kbd class="keys" aria-hidden="true">Ctrl K</kbd>
   <dialog aria-label="Search the docs">
     <form method="dialog">
       <label class="sr-only" for="docs-search-field">Search the docs</label>
@@ -137,7 +137,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
 <style>
   docs-search {
-    display: contents;
+    position: relative;
+    display: block;
   }
   .open {
     display: flex;
@@ -157,9 +158,12 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     display: none;
   }
   @media (min-width: 50rem) {
-    .open {
+    docs-search {
       width: 100%;
       max-width: 22rem;
+    }
+    .open {
+      width: 100%;
       height: 2.5rem;
       padding-inline: 0.75rem;
       justify-content: flex-start;
@@ -177,7 +181,12 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     }
     .keys {
       display: block;
-      margin-inline-start: auto;
+      position: absolute;
+      inset-inline-end: 0.75rem;
+      inset-block-start: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--sl-color-gray-2);
       padding: 0.1rem 0.4rem;
       border-radius: 0.25rem;
       background: var(--sl-color-gray-6);

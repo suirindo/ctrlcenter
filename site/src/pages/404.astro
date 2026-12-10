@@ -1,0 +1,10 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { Content, frontmatter } from "../404.md";
+
+export const prerender = true;
+---
+
+<StarlightPage frontmatter={frontmatter}>
+  <Content />
+</StarlightPage>

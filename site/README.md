@@ -8,6 +8,9 @@ npm ci                    # at the repository's root: the app's packages
 cd site && npm ci
 npm run dev               # at http://localhost:4321/ctrlcenter/
 npm run build             # into dist/, and check every link
+cd ..
+npx playwright-core install chromium
+node site/scripts/smoke.mjs # axe, phone-width overflow, and search keyboard checks
 ```
 
 CI builds it on every push. `.github/workflows/docs.yml` publishes it when
